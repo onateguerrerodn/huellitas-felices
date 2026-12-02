@@ -100,15 +100,15 @@
       if (error) {
         cargarHorarios(); // refresca por si el horario se ocupo en este instante
         const esPropio = error.code === 'P0001'; // mensajes escritos en schema.sql
-        return { ok: false, mensaje: esPropio ? error.message : 'No pudimos agendar tu visita. Intenta de nuevo en unos minutos.' };
+        return { ok: false, mensaje: esPropio ? error.message : 'No pudimos agendar tu visita, intenta de nuevo en unos minutos.' };
       }
       const perro = perros.find(function (p) { return p.id === datos.perrito; });
       const dia = new Date(datos.fecha + 'T12:00:00').toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
       return {
         ok: true,
-        mensaje: '¡Gracias, ' + datos.nombre.trim().split(/\s+/)[0] + 'Tu visita para conocer a ' +
+        mensaje: '¡Gracias, ' + datos.nombre.trim().split(/\s+/)[0] + ' tu visita para conocer a ' +
                  (perro ? perro.nombre : 'tu perrito') + ' quedo agendada el ' + dia + ' a las ' + datos.hora +
-                 ' h. Te contactaremos para confirmarla.'
+                 ' h, te contactaremos para confirmarla.'
       };
     };
   }
